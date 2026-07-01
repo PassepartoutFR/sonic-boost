@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonic Boost</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" stroke="url(#grad)" stroke-width="2"/>
+          <path d="M8 18V10l4 4 4-4v8" stroke="url(#grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="28" y2="28">
+              <stop stop-color="#ff6b35"/>
+              <stop offset="1" stop-color="#ff2e63"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <h1>Sonic Boost</h1>
+          <p>Volume Booster & EQ</p>
+        </div>
+      </div>
+      <label class="toggle" title="Activer / Désactiver">
+        <input type="checkbox" id="enabled" checked>
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="volume-section">
+      <div class="section-label">
+        <span>Volume Boost</span>
+        <span class="value" id="volumeValue">200%</span>
+      </div>
+      <input type="range" id="volume" min="100" max="600" value="200" step="10">
+      <div class="range-labels">
+        <span>100%</span>
+        <span>300%</span>
+        <span>600%</span>
+      </div>
+    </section>
+
+    <section class="eq-section">
+      <h2>Égaliseur</h2>
+
+      <div class="eq-band">
+        <label>Graves</label>
+        <input type="range" id="bass" min="-12" max="12" value="0" step="1">
+        <span class="db" id="bassValue">0 dB</span>
+      </div>
+
+      <div class="eq-band">
+        <label>Médiums</label>
+        <input type="range" id="mid" min="-12" max="12" value="0" step="1">
+        <span class="db" id="midValue">0 dB</span>
+      </div>
+
+      <div class="eq-band">
+        <label>Aigus</label>
+        <input type="range" id="treble" min="-12" max="12" value="0" step="1">
+        <span class="db" id="trebleValue">0 dB</span>
+      </div>
+    </section>
+
+    <section class="mode-section">
+      <h2>Mode audio</h2>
+      <div class="mode-buttons">
+        <button class="mode-btn active" data-mode="auto" id="modeAuto">
+          <span class="mode-icon">⚡</span>
+          Auto
+          <small>YouTube, Spotify…</small>
+        </button>
+        <button class="mode-btn" data-mode="capture" id="modeCapture">
+          <span class="mode-icon">🎧</span>
+          Capture
+          <small>Onglet entier</small>
+        </button>
+      </div>
+      <p class="hint" id="modeHint">Détecte automatiquement les lecteurs audio/vidéo de la page.</p>
+    </section>
+
+    <footer class="footer">
+      <button class="btn-reset" id="reset">Réinitialiser</button>
+      <span class="version">v1.0.0</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
