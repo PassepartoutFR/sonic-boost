@@ -71,7 +71,18 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 
   if (msg.type === "START_TAB_CAPTURE") {
-    startTabCapture(sender.tab?.id).then(sendResponse).catch((e) => sendResponse({ error: e.message }));
+    const tabId = msg.tabId ?? sender.tab?.id;
+    if (tabId) {
+      startTabCapture(tabId).then(sendResponse).catch((e) => sendResponse({ error: e.message }));
+    } else {
+      chrome.tabs.query({ active: true, currentWindow: true }, ([tab]) => {
+        if (!tab?.id) {
+          sendResponse({ error: "Aucun onglet actif" });
+          return;
+        }
+        startTabCapture(tab.id).then(sendResponse).catch((e) => sendResponse({ error: e.message }));
+      });
+    }
     return true;
   }
 

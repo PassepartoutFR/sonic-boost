@@ -73,7 +73,7 @@ function save() {
   chrome.runtime.sendMessage({ type: "SAVE_SETTINGS", settings }, async () => {
     if (settings.mode === "capture" && settings.enabled) {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      chrome.runtime.sendMessage({ type: "START_TAB_CAPTURE" });
+      chrome.runtime.sendMessage({ type: "START_TAB_CAPTURE", tabId: tab?.id });
     } else {
       chrome.runtime.sendMessage({ type: "STOP_TAB_CAPTURE" });
     }
